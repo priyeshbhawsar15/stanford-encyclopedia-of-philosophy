@@ -1,0 +1,11 @@
+.gradle/
+build/
+/local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+# Real SEP pages for local tests only. SEP content must never be committed.
+app/src/test/resources/sep/

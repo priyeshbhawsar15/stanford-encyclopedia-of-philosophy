@@ -1,0 +1,136 @@
+/* Philosophy Reader — reading view. Tokens mirror mockups/reader-mockup.html. */
+@font-face { font-family: "Literata"; src: url(fonts/Literata.ttf) format("truetype"); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-Italic.ttf) format("truetype"); font-weight: 200 900; font-style: italic; font-display: block; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4.ttf) format("truetype"); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-Italic.ttf) format("truetype"); font-weight: 200 900; font-style: italic; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/EBGaramond.ttf) format("truetype"); font-weight: 400 800; font-style: normal; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/EBGaramond-Italic.ttf) format("truetype"); font-weight: 400 800; font-style: italic; font-display: block; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/Atkinson-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/Atkinson-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/Atkinson-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/Atkinson-BoldItalic.ttf) format("truetype"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/SchibstedGrotesk.ttf) format("truetype"); font-weight: 400 900; }
+
+:root, [data-theme="light"] {
+  --bg: #FBFBF9; --surface: #FFFFFF; --surface-2: #F0F1ED;
+  --ink: #1B1E22; --ink-2: #50575F; --ink-3: #868C92; --rule: #E3E4DF;
+  --accent: #1F6B52; --accent-soft: #E0EDE7;
+  --hl-yellow: #F9E39B; --hl-green: #C9E8D3; --hl-blue: #CFE0F5; --hl-pink: #F5D2DF;
+  --tts: rgba(31,107,82,.10); --accent-line: rgba(31,107,82,.45); --accent-sel: rgba(31,107,82,.28);
+  color-scheme: light;
+}
+[data-theme="sepia"] {
+  --bg: #F3ECDD; --surface: #F8F2E5; --surface-2: #E9E0CC;
+  --ink: #3A2F22; --ink-2: #6B5D4B; --ink-3: #97886F; --rule: #DDD2BC;
+  --accent: #3F6A4E; --accent-soft: #E1E3CC;
+  --hl-yellow: #F0D98A; --hl-green: #CFDDB4; --hl-blue: #CBD6DE; --hl-pink: #EBC9C4;
+  --tts: rgba(63,106,78,.12); --accent-line: rgba(63,106,78,.45); --accent-sel: rgba(63,106,78,.28);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #17191C; --surface: #1F2226; --surface-2: #2A2E33;
+  --ink: #DADDD7; --ink-2: #A3A9A5; --ink-3: #737A77; --rule: #31353A;
+  --accent: #74C3A2; --accent-soft: #203A30;
+  --hl-yellow: rgba(232,196,90,.30); --hl-green: rgba(116,195,162,.28); --hl-blue: rgba(120,165,230,.30); --hl-pink: rgba(230,130,170,.28);
+  --tts: rgba(116,195,162,.12); --accent-line: rgba(116,195,162,.45); --accent-sel: rgba(116,195,162,.3);
+  color-scheme: dark;
+}
+[data-theme="amoled"] {
+  --bg: #000000; --surface: #000000; --surface-2: #0F1010;
+  --ink: #C6CAC4; --ink-2: #8E9490; --ink-3: #5F6562; --rule: #1E2121;
+  --accent: #5FB491; --accent-soft: #0E261C;
+  --hl-yellow: rgba(232,196,90,.22); --hl-green: rgba(95,180,145,.22); --hl-blue: rgba(120,165,230,.24); --hl-pink: rgba(230,130,170,.22);
+  --tts: rgba(95,180,145,.12); --accent-line: rgba(95,180,145,.45); --accent-sel: rgba(95,180,145,.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+
+.reader {
+  --r-font: "Literata"; --r-size: 18px; --r-lh: 1.65; --r-para: 1; --r-margin: 22px; --r-maxw: 38em; --r-align: left;
+  font-family: var(--r-font), Georgia, serif; font-size: var(--r-size); line-height: var(--r-lh);
+  color: var(--ink); text-align: var(--r-align);
+  font-variant-numeric: oldstyle-nums; font-optical-sizing: auto;
+  max-width: calc(var(--r-maxw) + 2 * var(--r-margin) + 8px);
+  margin: 0 auto;
+  padding: var(--pad-top, 64px) var(--r-margin) var(--pad-bottom, 120px) calc(var(--r-margin) + 8px);
+  overflow-wrap: break-word;
+}
+.reader.hyph { hyphens: auto; -webkit-hyphens: auto; }
+.reader.no-rail { padding-left: var(--r-margin); }
+.reader[data-maxw="0"] { max-width: none; }
+
+.reader .entry-head { margin: 10px 0 26px; text-align: left; }
+.reader h1 { font-size: 1.9em; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 0 0 14px; font-variant-numeric: lining-nums; hyphens: manual; }
+.reader .byline { font-family: "Schibsted Grotesk", sans-serif; font-size: 14.5px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+.reader .pub { font-family: "Schibsted Grotesk", sans-serif; font-size: 12.5px; color: var(--ink-3); margin: 4px 0 0; line-height: 1.5; }
+.reader .supp-head { font-family: "Schibsted Grotesk", sans-serif; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 4px; }
+
+.reader p { margin: 0 0 calc(var(--r-para) * 1em); }
+.reader h2 { font-size: 1.22em; line-height: 1.3; font-weight: 600; margin: 2em 0 .7em; text-align: left; letter-spacing: -.01em; hyphens: manual; }
+.reader h3 { font-size: 1.05em; line-height: 1.35; font-weight: 600; font-style: italic; margin: 1.6em 0 .55em; text-align: left; hyphens: manual; }
+.reader h4 { font-size: 1em; line-height: 1.4; font-weight: 600; margin: 1.4em 0 .5em; text-align: left; color: var(--ink-2); hyphens: manual; }
+.reader blockquote { margin: 0 0 1em; padding: 0 0 0 1em; border-left: 2px solid var(--rule); color: var(--ink-2); }
+.reader ul, .reader ol { padding-left: 1.3em; margin: 0 0 1em; }
+.reader li { margin-bottom: .35em; }
+.reader dl { margin: 0 0 1em; }
+.reader dt { font-weight: 600; }
+.reader dd { margin: 0 0 .6em 1.2em; }
+.reader img { max-width: 100%; height: auto; border-radius: 4px; background: #fff; }
+[data-theme="dark"] .reader img, [data-theme="amoled"] .reader img { filter: brightness(.9); }
+.reader .table-wrap, .reader table { display: block; max-width: 100%; overflow-x: auto; }
+.reader table { border-collapse: collapse; font-size: .9em; margin: 0 0 1em; }
+.reader td, .reader th { border: 1px solid var(--rule); padding: 4px 8px; vertical-align: top; text-align: left; }
+.reader pre { white-space: pre-wrap; font-size: .85em; }
+.reader hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+.reader .indent, .reader .indent1 { margin-left: 1.5em; }
+.reader .centered, .reader .center { text-align: center; }
+.reader mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.reader mjx-container[display="true"] { display: block; padding: 2px 0; }
+.reader mjx-merror { color: inherit !important; background: transparent !important; }
+
+.reader a.x { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--accent-line, var(--accent)); cursor: pointer; }
+.reader a.fn { font-family: "Schibsted Grotesk", sans-serif; font-size: .62em; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; margin-left: 2px; cursor: pointer; text-decoration: none; font-variant-numeric: lining-nums; }
+.reader sup { line-height: 0; }
+
+.reader mark { color: inherit; border-radius: 3px; padding: .04em 0; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reader mark.yellow { background: var(--hl-yellow); }
+.reader mark.green { background: var(--hl-green); }
+.reader mark.blue { background: var(--hl-blue); }
+.reader mark.pink { background: var(--hl-pink); }
+.reader mark.note { background: transparent; border-bottom: 2px solid var(--accent); border-radius: 0; }
+.reader mark.has-note:not(.note) { border-bottom: 2px dotted var(--ink-3); }
+.reader mark.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
+.reader ::selection { background: var(--accent-sel, rgba(31,107,82,.3)); }
+
+.reader details.tail { font-family: "Schibsted Grotesk", sans-serif; font-size: 15px; line-height: 1.5; border-top: 1px solid var(--rule); padding: 14px 0; text-align: left; hyphens: manual; }
+.reader details.tail:first-of-type { margin-top: 2.4em; }
+.reader details.tail summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.reader details.tail summary::after { content: "+"; color: var(--ink-3); font-weight: 400; font-size: 20px; line-height: 1; }
+.reader details.tail[open] summary::after { content: "–"; }
+.reader details.tail summary::-webkit-details-marker { display: none; }
+.reader details.tail[open] summary { margin-bottom: 10px; }
+.reader details.tail p, .reader details.tail li { color: var(--ink-2); font-size: 14px; margin-bottom: 8px; }
+.reader details.tail ul { padding-left: 18px; }
+
+.reader [data-b].tts-cur { background: var(--tts); border-radius: 6px; box-shadow: 0 0 0 6px var(--tts); }
+.reader .sec-target { animation: target 1.6s ease-out; }
+@keyframes target { from { background: var(--accent-soft); } to { background: transparent; } }
+
+/* Section rail */
+#rail { position: fixed; left: 7px; top: var(--rail-top, 72px); bottom: var(--rail-bottom, 64px); width: 14px; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
+#rail.hidden { display: none; }
+#rail .seg { position: relative; width: 3px; margin-left: 4px; border-radius: 2px; background: var(--rule); min-height: 3px; }
+#rail .seg .f { position: absolute; left: 0; top: 0; width: 100%; border-radius: 2px; background: var(--accent); }
+#rail .seg.read .f { opacity: .55; }
+#rail .seg.cur { width: 4px; margin-left: 3.5px; }
+#rail .seg.cur .f { opacity: 1; }
+#rail .seg::after { content: ""; position: absolute; inset: 0 -8px; }
+#rail .tick { position: absolute; left: 6px; width: 5px; height: 3px; border-radius: 2px; }
+#rail .tick.yellow { background: #E2B93B; } #rail .tick.green { background: #4FA77E; } #rail .tick.blue { background: #5B8FD6; } #rail .tick.pink { background: #D9709A; } #rail .tick.note { background: var(--ink-3); }
+@media (max-width: 340px) { #rail { left: 3px; } }
+
+.empty { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink-3); text-align: center; padding: 30vh 24px; }

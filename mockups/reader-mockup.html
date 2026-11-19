@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Philosophy Reader Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ───────── Tokens ───────── */
+:root, [data-theme="light"] {
+  --bg: #FBFBF9; --surface: #FFFFFF; --surface-2: #F0F1ED; --sheet: #FFFFFF;
+  --ink: #1B1E22; --ink-2: #50575F; --ink-3: #868C92; --rule: #E3E4DF;
+  --accent: #1F6B52; --accent-ink: #FFFFFF; --accent-soft: #E0EDE7;
+  --scrim: rgba(20,24,22,.32); --shadow: 0 10px 30px rgba(20,30,25,.14);
+  --hl-yellow: #F9E39B; --hl-green: #C9E8D3; --hl-blue: #CFE0F5; --hl-pink: #F5D2DF;
+  --badge: #9A5B12; --badge-soft: #F6E7D2;
+  --page: #E9EAE6;
+  color-scheme: light;
+}
+[data-theme="sepia"] {
+  --bg: #F3ECDD; --surface: #F8F2E5; --surface-2: #E9E0CC; --sheet: #F8F2E5;
+  --ink: #3A2F22; --ink-2: #6B5D4B; --ink-3: #97886F; --rule: #DDD2BC;
+  --accent: #3F6A4E; --accent-ink: #FFFFFF; --accent-soft: #E1E3CC;
+  --scrim: rgba(40,30,15,.3); --shadow: 0 10px 30px rgba(60,40,10,.16);
+  --hl-yellow: #F0D98A; --hl-green: #CFDDB4; --hl-blue: #CBD6DE; --hl-pink: #EBC9C4;
+  --badge: #8A4E10; --badge-soft: #EED9B8;
+  --page: #E4DCCB;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #17191C; --surface: #1F2226; --surface-2: #2A2E33; --sheet: #22262A;
+  --ink: #DADDD7; --ink-2: #A3A9A5; --ink-3: #737A77; --rule: #31353A;
+  --accent: #74C3A2; --accent-ink: #0F1E18; --accent-soft: #203A30;
+  --scrim: rgba(0,0,0,.5); --shadow: 0 12px 34px rgba(0,0,0,.45);
+  --hl-yellow: rgba(232,196,90,.30); --hl-green: rgba(116,195,162,.28); --hl-blue: rgba(120,165,230,.30); --hl-pink: rgba(230,130,170,.28);
+  --badge: #E7B46C; --badge-soft: #3A2E1C;
+  --page: #0F1113;
+  color-scheme: dark;
+}
+[data-theme="amoled"] {
+  --bg: #000000; --surface: #000000; --surface-2: #0F1010; --sheet: #080909;
+  --ink: #C6CAC4; --ink-2: #8E9490; --ink-3: #5F6562; --rule: #1E2121;
+  --accent: #5FB491; --accent-ink: #000000; --accent-soft: #0E261C;
+  --scrim: rgba(0,0,0,.7); --shadow: 0 0 0 1px #1E2121;
+  --hl-yellow: rgba(232,196,90,.22); --hl-green: rgba(95,180,145,.22); --hl-blue: rgba(120,165,230,.24); --hl-pink: rgba(230,130,170,.22);
+  --badge: #D9A75F; --badge-soft: #241B0F;
+  --page: #000000;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.embedded { background: transparent; }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.sm { width: 18px; height: 18px; }
+
+/* ───────── Stage ───────── */
+.stage { display: flex; gap: 36px; align-items: center; justify-content: center; padding: 32px 16px; }
+body.embedded .stage { padding: 20px 0 28px; }
+.panel { width: 220px; flex: none; color: var(--ink); }
+.panel h1 { font-family: "Literata", serif; font-weight: 600; font-size: 22px; margin: 0 0 6px; letter-spacing: -.01em; }
+.panel p { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; margin: 0 0 22px; }
+.panel h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 22px 0 8px; }
+.panel .nav button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 14.5px; }
+.panel .nav button:hover { background: var(--surface-2); }
+.panel .nav button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.theme-pick button { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.theme-pick .sw { width: 100%; aspect-ratio: 1.3; border-radius: 10px; border: 1px solid var(--rule); display: grid; place-items: center; font-family: "Literata", serif; font-size: 17px; }
+.theme-pick button.on .sw { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-pick button.on { color: var(--ink); font-weight: 600; }
+
+/* ───────── Phone ───────── */
+.phone {
+  position: relative; width: 390px; height: 844px; flex: none;
+  background: var(--bg); border-radius: 46px; overflow: hidden;
+  box-shadow: 0 0 0 10px #1a1c1e, 0 0 0 11px #3a3d40, 0 30px 80px rgba(0,0,0,.28);
+  display: flex; flex-direction: column;
+  transition: background .25s;
+}
+[data-theme="amoled"] .phone { box-shadow: 0 0 0 10px #111, 0 0 0 11px #2a2a2a; }
+.statusbar { height: 44px; flex: none; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 30px 6px; font-size: 14px; font-weight: 600; color: var(--ink); position: relative; z-index: 6; background: var(--bg); }
+.statusbar .icons { display: flex; gap: 6px; align-items: center; }
+.statusbar .batt { width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; padding: 1px; }
+.statusbar .batt::after { content: ""; display: block; height: 100%; width: 72%; background: currentColor; border-radius: 1px; }
+.screens { position: relative; flex: 1; min-height: 0; }
+.screen { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: none; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.screen.on { display: block; }
+.pad { padding: 8px 20px 28px; }
+
+.tabbar { flex: none; display: flex; justify-content: space-around; padding: 8px 8px 22px; border-top: 1px solid var(--rule); background: var(--bg); }
+.tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11.5px; color: var(--ink-3); padding: 4px 10px; min-width: 64px; }
+.tabbar button.on { color: var(--accent); font-weight: 600; }
+.phone.reading .tabbar { display: none; }
+
+/* ───────── Shared UI ───────── */
+.title-xl { font-family: "Literata", serif; font-weight: 600; font-size: 28px; letter-spacing: -.015em; margin: 14px 0 18px; }
+.h-sec { font-size: 15px; font-weight: 600; margin: 28px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.h-sec small { font-weight: 500; color: var(--accent); font-size: 13.5px; }
+.searchbox { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 12px; padding: 11px 14px; color: var(--ink-3); width: 100%; text-align: left; }
+.searchbox input { border: 0; background: none; outline: 0; font: inherit; color: var(--ink); flex: 1; min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); background: var(--surface); white-space: nowrap; }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.badge { font-family: "Schibsted Grotesk", sans-serif; letter-spacing: 0; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--badge); background: var(--badge-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.muted { color: var(--ink-3); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 14.5px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border: 1px solid var(--rule); background: var(--surface); }
+.row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+/* mini rail (horizontal sections progress) */
+.mini-rail { display: flex; gap: 2px; height: 4px; margin: 12px 0 8px; }
+.mini-rail i { display: block; height: 100%; border-radius: 2px; background: var(--rule); position: relative; overflow: hidden; }
+.mini-rail i b { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+
+/* ───────── Home ───────── */
+.cont { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 16px 14px; margin-bottom: 10px; }
+.cont .t { font-family: "Literata", serif; font-size: 19px; font-weight: 600; letter-spacing: -.01em; display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.cont .s { font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+.cont .meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); }
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { border-top: 1px solid var(--rule); }
+.news li:first-child { border-top: 0; }
+.news button { display: block; width: 100%; text-align: left; padding: 13px 0; }
+.news .t { font-family: "Literata", serif; font-size: 16.5px; font-weight: 600; }
+.news .d { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+.news .k { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.news .k.new { color: var(--accent); font-weight: 600; }
+.news .k.rev { color: var(--badge); font-weight: 600; }
+
+/* ───────── Search ───────── */
+.result { display: block; width: 100%; text-align: left; padding: 14px 0; border-top: 1px solid var(--rule); }
+.result .t { font-family: "Literata", serif; font-size: 17px; font-weight: 600; }
+.result .a { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.result .sn { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-top: 6px; }
+.result mark { background: var(--hl-yellow); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* ───────── Library tree ───────── */
+.lib-head { display: flex; justify-content: space-between; align-items: center; }
+.lib-head .btn { padding: 8px 12px; font-size: 13.5px; }
+.tree { margin-top: 6px; }
+.trow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 0; border-top: 1px solid var(--rule); min-height: 48px; }
+.trow .chev { width: 16px; color: var(--ink-3); transition: transform .15s; display: grid; place-items: center; }
+.trow .chev.open { transform: rotate(90deg); }
+.trow .ico { color: var(--ink-2); display: grid; place-items: center; }
+.trow .nm { flex: 1; min-width: 0; }
+.trow .nm .t { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trow.entry .nm .t { font-family: "Literata", serif; font-weight: 400; font-size: 16px; }
+.trow.section .nm .t { font-family: "Literata", serif; font-style: italic; font-weight: 400; font-size: 14.5px; color: var(--ink-2); }
+.trow .cnt { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.trow .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rule); display: grid; place-items: center; flex: none; }
+.trow .tick.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.trow .tick.part { border-color: var(--accent); background: conic-gradient(var(--accent) var(--p), transparent 0); }
+.trow.concept .ico { color: var(--accent); }
+.trow .rdot { width: 7px; height: 7px; border-radius: 50%; background: var(--badge); flex: none; }
+
+/* ───────── Notebook ───────── */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); padding: 3px; border-radius: 11px; margin-bottom: 14px; }
+.seg button { padding: 8px 0; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.seg button.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+[data-theme="amoled"] .seg button.on { box-shadow: 0 0 0 1px var(--rule); }
+.hl-card { display: block; width: 100%; text-align: left; padding: 14px 0 14px 14px; border-top: 1px solid var(--rule); position: relative; }
+.hl-card::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 2px; background: var(--c); }
+.hl-card .q { font-family: "Literata", serif; font-size: 15.5px; line-height: 1.55; }
+.hl-card .n { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--rule); line-height: 1.45; }
+.hl-card .w { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+.cdot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.con-row { display: flex; width: 100%; text-align: left; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.con-row .t { font-family: "Literata", serif; font-size: 17px; font-weight: 600; }
+.con-row .s { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+/* ───────── Concept page ───────── */
+.topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 6px 10px; background: var(--bg); }
+.topbar .sp { flex: 1; }
+.iconbtn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); }
+.iconbtn:hover { background: var(--surface-2); }
+.iconbtn.on { color: var(--accent); }
+.concept-kind { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 4px; display: flex; gap: 6px; align-items: center; }
+.summary { font-family: "Literata", serif; font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--surface-2); border-radius: 14px; padding: 14px 16px; margin: 6px 0 4px; }
+.summary .edit { display: block; font-family: "Schibsted Grotesk", sans-serif; font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+.pin { padding: 14px 0; border-top: 1px solid var(--rule); }
+.pin .q { font-family: "Literata", serif; font-size: 15.5px; line-height: 1.55; }
+.pin .src { margin-top: 8px; font-size: 12.5px; color: var(--accent); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.pin .kind { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; display: flex; gap: 6px; align-items: center; }
+
+/* ───────── Reader ───────── */
+#s-reader { background: var(--bg); }
+.reader-top { position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 4px 8px; background: var(--bg); border-bottom: 1px solid transparent; transition: transform .22s ease, border-color .2s; }
+.reader-top.scrolled { border-bottom-color: var(--rule); }
+.reader-top.hide { transform: translateY(-100%); }
+.reader-top .ttl { flex: 1; min-width: 0; text-align: center; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.reader-top.scrolled .ttl { opacity: 1; }
+.reader-scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-top: 52px; }
+.reader-scroll::-webkit-scrollbar { display: none; }
+.reader {
+  --r-font: "Literata"; --r-size: 18px; --r-lh: 1.68; --r-margin: 28px; --r-align: left;
+  font-family: var(--r-font), Georgia, serif; font-size: var(--r-size); line-height: var(--r-lh);
+  padding: 8px var(--r-margin) 120px calc(var(--r-margin) + 6px);
+  color: var(--ink); text-align: var(--r-align); hyphens: auto; -webkit-hyphens: auto;
+  font-variant-numeric: oldstyle-nums; font-optical-sizing: auto;
+}
+.reader .entry-head { text-align: left; margin: 18px 0 26px; }
+.reader h1 { font-size: 2em; line-height: 1.08; font-weight: 600; letter-spacing: -.02em; margin: 0 0 14px; font-variant-numeric: lining-nums; }
+.reader .byline { font-family: "Schibsted Grotesk", sans-serif; font-size: 14.5px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+.reader .pub { font-family: "Schibsted Grotesk", sans-serif; font-size: 12.5px; color: var(--ink-3); margin: 4px 0 0; line-height: 1.5; }
+.reader p { margin: 0 0 1em; }
+.reader h2 { font-size: 1.22em; line-height: 1.3; font-weight: 600; margin: 2em 0 .7em; text-align: left; letter-spacing: -.01em; }
+.reader h3 { font-size: 1.04em; line-height: 1.35; font-weight: 600; font-style: italic; margin: 1.6em 0 .55em; text-align: left; }
+.reader a.x { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); cursor: pointer; }
+.reader sup a.fn { font-family: "Schibsted Grotesk", sans-serif; font-size: .62em; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; margin-left: 2px; cursor: pointer; text-decoration: none; }
+.reader mark { color: inherit; border-radius: 3px; padding: .04em 0; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reader mark.yellow { background: var(--hl-yellow); }
+.reader mark.green { background: var(--hl-green); }
+.reader mark.blue { background: var(--hl-blue); }
+.reader mark.pink { background: var(--hl-pink); }
+.reader mark.has-note { border-bottom: 2px dotted var(--ink-3); }
+.reader .tail { font-family: "Schibsted Grotesk", sans-serif; font-size: 15px; margin-top: 2.4em; }
+.reader details { border-top: 1px solid var(--rule); padding: 14px 0; }
+.reader details summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.reader details summary::-webkit-details-marker { display: none; }
+.reader details[open] summary { margin-bottom: 10px; }
+.reader details li { color: var(--ink-2); font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+.reader details ul { padding-left: 18px; margin: 0; }
+.reader ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.hint { font-family: "Schibsted Grotesk", sans-serif; display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; background: var(--accent-soft); color: var(--ink); padding: 12px 12px 12px 14px; border-radius: 12px; margin: 0 0 24px; text-align: left; }
+.hint svg { color: var(--accent); margin-top: 1px; }
+.hint button { margin-left: auto; color: var(--ink-3); }
+
+.rail { position: absolute; left: 9px; top: 64px; bottom: 54px; width: 10px; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
+.rail .seg-r { position: relative; width: 3px; border-radius: 2px; background: var(--rule); overflow: visible; cursor: pointer; }
+.rail .seg-r .f { position: absolute; left: 0; top: 0; width: 3px; border-radius: 2px; background: var(--accent); }
+.rail .seg-r.cur { width: 4px; margin-left: -.5px; }
+.rail .seg-r.cur .f { width: 4px; }
+.rail .tickm { position: absolute; left: 6px; width: 5px; height: 3px; border-radius: 2px; }
+.rail .seg-r::after { content: ""; position: absolute; inset: 0 -8px; }
+
+.reader-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 20px 14px 26px; background: linear-gradient(to top, var(--bg) 70%, transparent); font-size: 12.5px; color: var(--ink-3); transition: opacity .2s; }
+.reader-foot .sec { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reader-foot b { color: var(--ink-2); font-weight: 600; }
+
+/* selection bar */
+.selbar { position: absolute; z-index: 20; display: none; align-items: center; gap: 2px; padding: 5px; background: var(--ink); color: var(--bg); border-radius: 14px; box-shadow: var(--shadow); font-size: 12px; }
+[data-theme="amoled"] .selbar { background: #1B1D1D; color: var(--ink); }
+.selbar.on { display: flex; }
+.selbar .dots { display: flex; gap: 6px; padding: 0 8px 0 6px; border-right: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.selbar .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); }
+.selbar .act { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 9px; min-width: 46px; }
+.selbar .act:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.selbar .act svg { width: 19px; height: 19px; }
+.selbar .act.key { color: color-mix(in srgb, var(--accent) 80%, var(--bg)); }
+[data-theme="light"] .selbar .act.key, [data-theme="sepia"] .selbar .act.key { color: #8FD6B7; }
+
+/* ───────── Sheet ───────── */
+.scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 30; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: var(--sheet); border-radius: 22px 22px 0 0; max-height: 84%; display: flex; flex-direction: column; transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
+[data-theme="amoled"] .sheet { border-top: 1px solid var(--rule); box-shadow: none; }
+.sheet.on { transform: translateY(0); }
+.sheet .grab { width: 38px; height: 4px; border-radius: 2px; background: var(--rule); margin: 9px auto 4px; flex: none; }
+.sheet .sh-head { padding: 6px 20px 10px; flex: none; display: flex; align-items: flex-start; gap: 10px; }
+.sheet .sh-head .tt { flex: 1; min-width: 0; }
+.sheet .sh-head h3 { margin: 0; font-family: "Literata", serif; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.sheet .sh-head .sub { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+.sheet .sh-body { overflow-y: auto; padding: 0 20px 26px; flex: 1; min-height: 0; }
+.sheet .sh-foot { flex: none; padding: 12px 20px 26px; border-top: 1px solid var(--rule); display: flex; gap: 10px; }
+.sheet .sh-foot .btn { flex: 1; }
+.tabs { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--rule); flex: none; }
+.tabs button { padding: 10px 12px 11px; font-size: 14.5px; font-weight: 500; color: var(--ink-3); border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; gap: 6px; align-items: center; }
+.tabs button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs svg { width: 16px; height: 16px; }
+
+.lk-item { display: block; width: 100%; text-align: left; padding: 14px 0; border-top: 1px solid var(--rule); }
+.lk-item:first-child { border-top: 0; }
+.lk-item .t { font-family: "Literata", serif; font-weight: 600; font-size: 16.5px; display: flex; gap: 8px; align-items: center; }
+.lk-item .pinned { font-family: "Schibsted Grotesk", sans-serif; font-size: 11.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; }
+.lk-item .x { font-family: "Literata", serif; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; margin-top: 6px; }
+.dict .pos { font-size: 13px; color: var(--ink-3); font-style: italic; margin: 14px 0 6px; font-family: "Literata", serif; }
+.dict ol { margin: 0; padding-left: 20px; font-family: "Literata", serif; font-size: 15.5px; line-height: 1.55; }
+.dict li { margin-bottom: 8px; }
+.dict .lbl { font-family: "Schibsted Grotesk", sans-serif; font-size: 12px; color: var(--ink-3); }
+.attrib { font-size: 12px; color: var(--ink-3); margin-top: 18px; }
+.ctx { font-family: "Literata", serif; font-size: 14px; line-height: 1.55; color: var(--ink-2); border-left: 3px solid var(--rule); padding: 2px 0 2px 12px; margin: 14px 0; }
+.ctx b { color: var(--ink); background: var(--hl-yellow); font-weight: 400; border-radius: 2px; }
+.explain { font-family: "Literata", serif; font-size: 16px; line-height: 1.62; }
+.explain h4 { font-family: "Schibsted Grotesk", sans-serif; font-size: 13px; font-weight: 600; color: var(--ink-3); margin: 18px 0 6px; }
+.explain p { margin: 0 0 10px; }
+.explain .caret { display: inline-block; width: 7px; height: 1em; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.next-reads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cost { font-size: 12px; color: var(--ink-3); margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+.empty { text-align: center; padding: 26px 10px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+
+/* settings panel inside sheet */
+.set-row { padding: 14px 0; border-top: 1px solid var(--rule); }
+.set-row:first-child { border-top: 0; padding-top: 4px; }
+.set-row .lab { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; display: flex; justify-content: space-between; }
+.set-row .lab b { color: var(--ink); font-weight: 600; }
+.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.themes button { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.themes .sw { width: 100%; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: "Literata", serif; font-size: 18px; border: 1px solid var(--rule); }
+.themes button.on .sw { outline: 2px solid var(--accent); outline-offset: 2px; }
+.themes button.on { color: var(--ink); font-weight: 600; }
+.fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fonts button { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); text-align: left; font-size: 16px; }
+.fonts button small { display: block; font-family: "Schibsted Grotesk", sans-serif; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.fonts button.on { border-color: var(--accent); background: var(--accent-soft); }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button { width: 44px; height: 38px; border-radius: 10px; border: 1px solid var(--rule); display: grid; place-items: center; font-family: "Literata", serif; }
+.stepper input[type=range] { flex: 1; accent-color: var(--accent); }
+.opts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); padding: 3px; border-radius: 11px; }
+.opts button { padding: 8px 0; border-radius: 9px; font-size: 13.5px; color: var(--ink-2); display: flex; justify-content: center; }
+.opts button.on { background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+[data-theme="amoled"] .opts button.on { box-shadow: 0 0 0 1px var(--rule); }
+
+/* sections list */
+.toc-item { display: flex; width: 100%; gap: 12px; align-items: center; text-align: left; padding: 12px 0; border-top: 1px solid var(--rule); }
+.toc-item:first-child { border-top: 0; }
+.toc-item .t { flex: 1; font-family: "Literata", serif; font-size: 15.5px; }
+.toc-item.sub .t { padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
+.toc-item.cur .t { color: var(--accent); font-weight: 600; }
+.toc-item .m { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.toc-item .st { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rule); flex: none; display: grid; place-items: center; }
+.toc-item .st.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.toc-item .st.part { border-color: var(--accent); background: conic-gradient(var(--accent) var(--p), transparent 0); }
+
+/* folder picker */
+.pick { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--rule); }
+.pick:first-child { border-top: 0; }
+.pick .box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--ink-3); display: grid; place-items: center; flex: none; }
+.pick.on .box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pick .nm { flex: 1; font-size: 15px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 14.5px; }
+.switch .tg { width: 44px; height: 26px; border-radius: 13px; background: var(--rule); position: relative; transition: background .15s; flex: none; }
+.switch .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch.on .tg { background: var(--accent); }
+.switch.on .tg::after { transform: translateX(18px); }
+textarea.note { width: 100%; min-height: 110px; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface-2); color: var(--ink); font: 15.5px/1.5 "Literata", serif; padding: 12px; resize: none; }
+.quote { font-family: "Literata", serif; font-size: 15px; line-height: 1.55; color: var(--ink-2); border-left: 3px solid var(--c, var(--rule)); padding-left: 12px; margin: 6px 0 14px; }
+
+/* toast */
+.toast { position: absolute; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 11px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 40; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+[data-theme="amoled"] .toast { background: #1B1D1D; color: var(--ink); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.phone.reading .toast { bottom: 60px; }
+
+/* ───────── Small screens ───────── */
+.mobile-menu { display: none; }
+@media (max-width: 640px) {
+  .stage { padding: 0; display: block; }
+  .panel { display: none; }
+  .phone { width: 100%; height: var(--app-h, 760px); border-radius: 0; box-shadow: none !important; }
+  .statusbar { display: none; }
+  .mobile-menu { display: grid; position: fixed; right: 12px; bottom: 86px; z-index: 50; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--bg); place-items: center; box-shadow: var(--shadow); }
+  .panel.open { display: block; position: fixed; inset: auto 0 0 0; z-index: 60; background: var(--sheet); padding: 20px 20px 30px; border-radius: 20px 20px 0 0; width: auto; max-height: 80%; overflow: auto; box-shadow: 0 -10px 40px rgba(0,0,0,.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8h5.5M9.5 11.5h5.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-bookmark-f" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 18 7.5 6 12 18M4.7 14h5.6M14.5 18v-5.5a2.75 2.75 0 0 1 5.5 0V18M20 15h-3.2a2.3 2.3 0 0 0 0 3h.5a2.7 2.7 0 0 0 2.7-2.7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="4.5" cy="12" r=".8" fill="currentColor"/><circle cx="4.5" cy="17.5" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18.5" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h14v10l-5 5H5z"/><path d="M14 19.5v-5h5"/></symbol>
+    <symbol id="i-lookup" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m19.5 19.5-5-5M8.5 10.5h4"/></symbol>
+    <symbol id="i-concept" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="12" cy="20" r="1.8"/><path d="M6.5 7.2 9.6 10M17.5 7.2 14.4 10M12 15v3.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.4 2.6 6.9 7.5 8.5-4.9 1.6-6.9 4.1-7.5 8.5-.6-4.4-2.6-6.9-7.5-8.5 4.9-1.6 6.9-4.1 7.5-8.5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></symbol>
+    <symbol id="i-dict" viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5"/><path d="M9 8.5h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.4 0 2.4-1.2 3.3-2.7M14 9.6c.7-1.4 1.6-2.6 2.9-2.6H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
+    <symbol id="i-az" viewBox="0 0 24 24"><path d="M4 17 7 7l3 10M5 14h4M14 7h6l-6 10h6"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-cite" viewBox="0 0 24 24"><path d="M6 17c-1.5-1-2-2.5-2-4.5C4 9 6 7 8.5 6.5M14 17c-1.5-1-2-2.5-2-4.5C12 9 14 7 16.5 6.5"/><circle cx="7.5" cy="13" r="2"/><circle cx="15.5" cy="13" r="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-revised" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.7h-3.7"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <aside class="panel" id="panel">
+    <h1>Philosophy Reader</h1>
+    <p>Clickable mockup. Select any word or phrase in the entry to try highlighting and lookup. The entry text is placeholder written for this mockup, not SEP's.</p>
+    <h2>Screens</h2>
+    <div class="nav" id="nav">
+      <button data-go="home">Home</button>
+      <button data-go="reader">Reader</button>
+      <button data-go="search">Search</button>
+      <button data-go="library">Library and folders</button>
+      <button data-go="notebook">Notebook</button>
+      <button data-go="concept">Concept page</button>
+    </div>
+    <h2>Theme</h2>
+    <div class="theme-pick" id="panelThemes"></div>
+    <h2>Try in the reader</h2>
+    <div class="nav">
+      <button data-demo="lookup">Look up “supervenience”</button>
+      <button data-demo="aa">Text settings</button>
+      <button data-demo="toc">Sections</button>
+      <button data-demo="fn">Open a footnote</button>
+      <button data-demo="save">Save to folders</button>
+    </div>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="statusbar"><span>9:41</span><span class="icons"><svg class="i sm" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><span class="batt"></span></span></div>
+
+    <div class="screens">
+
+      <!-- HOME -->
+      <section class="screen" id="s-home">
+        <div class="pad">
+          <div class="title-xl">Reading</div>
+          <button class="searchbox" data-go="search"><svg class="i sm"><use href="#i-search"/></svg>Search the encyclopedia</button>
+
+          <div class="h-sec">Continue reading</div>
+          <button class="cont" data-open="supervenience">
+            <div class="t">Supervenience</div>
+            <div class="s">2.1 Weak and strong supervenience</div>
+            <div class="mini-rail" data-mini="supervenience"></div>
+            <div class="meta"><span>41% read</span><span>11 min left</span></div>
+          </button>
+          <button class="cont" data-open="other">
+            <div class="t">Kant’s Moral Philosophy <span class="badge"><svg class="i sm" style="width:13px;height:13px"><use href="#i-revised"/></svg>Revised</span></div>
+            <div class="s">5. The Categorical Imperative</div>
+            <div class="mini-rail" data-mini="kant"></div>
+            <div class="meta"><span>12% read</span><span>1 h 20 min left</span></div>
+          </button>
+
+          <div class="h-sec">New and revised <small>This week</small></div>
+          <ul class="news">
+            <li><button data-open="other"><div class="t">Max Horkheimer</div><div class="d">A leader of the Frankfurt School and director of the Institute for Social Research.</div><div class="k rev">Revised. Changes to the bibliography</div></button></li>
+            <li><button data-open="other"><div class="t">Argument and Argumentation</div><div class="d">What arguments are, how they are evaluated, and the practice of arguing.</div><div class="k new">New entry</div></button></li>
+            <li><button data-open="other"><div class="t">Moral Particularism</div><div class="d">The view that moral judgement does not rest on a supply of general principles.</div><div class="k rev">Revised. Substantive revision</div></button></li>
+          </ul>
+          <div class="row-btns">
+            <button class="btn ghost" data-toast="Opening a random entry"><svg class="i sm"><use href="#i-shuffle"/></svg>Random entry</button>
+            <button class="btn ghost" data-go="search"><svg class="i sm"><use href="#i-az"/></svg>Browse A–Z</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH -->
+      <section class="screen" id="s-search">
+        <div class="pad">
+          <div class="title-xl">Search</div>
+          <label class="searchbox"><svg class="i sm"><use href="#i-search"/></svg><input id="q" placeholder="Search the encyclopedia" value="supervenience" autocomplete="off"></label>
+          <div class="chips" style="margin:12px 0 4px"><span class="chip">akrasia</span><span class="chip">grounding</span><span class="chip">categorical imperative</span></div>
+          <div id="results" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="screen" id="s-library">
+        <div class="pad">
+          <div class="lib-head"><div class="title-xl">Library</div><button class="btn ghost" data-act="newfolder"><svg class="i sm"><use href="#i-plus"/></svg>Folder</button></div>
+          <div class="chips"><span class="chip on">Folders</span><span class="chip">Recent</span><span class="chip">Offline</span><span class="chip">History</span></div>
+          <div class="tree" id="tree"></div>
+        </div>
+      </section>
+
+      <!-- NOTEBOOK -->
+      <section class="screen" id="s-notebook">
+        <div class="pad">
+          <div class="title-xl">Notebook</div>
+          <div class="seg" id="nbSeg"><button class="on" data-nb="hl">Highlights</button><button data-nb="notes">Notes</button><button data-nb="concepts">Concepts</button></div>
+          <div id="nbBody"></div>
+        </div>
+      </section>
+
+      <!-- CONCEPT -->
+      <section class="screen" id="s-concept">
+        <div class="topbar"><button class="iconbtn" data-go="notebook" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span class="sp"></span><button class="iconbtn" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button></div>
+        <div class="pad" style="padding-top:0">
+          <div class="concept-kind"><svg class="i sm"><use href="#i-concept"/></svg>Concept</div>
+          <div class="title-xl" style="margin-top:6px">Supervenience</div>
+          <div class="summary">No difference in the higher-level facts without a difference in the lower-level ones. Tells you that one set of facts fixes another, not why.<span class="edit">Your summary. Tap to edit.</span></div>
+          <div class="chips" style="margin:14px 0 6px"><span class="chip">In Philosophy of mind</span><span class="chip">In Thesis research</span></div>
+
+          <div class="h-sec">Passages <small>3</small></div>
+          <div class="pin" style="border-top:0"><div class="q">“Weak supervenience allows that the pattern of dependence could have been different.”</div><button class="src" data-open="supervenience"><svg class="i sm"><use href="#i-book"/></svg>Supervenience, 2.1</button></div>
+          <div class="pin"><div class="q">“Moral properties are fixed once the descriptive facts are fixed, but this does not make them descriptive properties.”</div><button class="src" data-open="other"><svg class="i sm"><use href="#i-book"/></svg>Moral Non-Naturalism, 3</button></div>
+          <div class="pin"><div class="q">“A physicalist who accepts only supervenience owes us an account of why the dependence holds.”</div><button class="src" data-open="other"><svg class="i sm"><use href="#i-book"/></svg>Physicalism, 4.2</button></div>
+
+          <div class="h-sec">Definitions</div>
+          <div class="pin" style="border-top:0"><div class="kind"><svg class="i sm"><use href="#i-dict"/></svg>Wiktionary</div><div class="q">A relation between sets of properties such that there cannot be a difference in one set without a difference in the other.</div></div>
+
+          <div class="h-sec">Explanations</div>
+          <div class="pin" style="border-top:0"><div class="kind"><svg class="i sm"><use href="#i-spark"/></svg>Explained in Supervenience, 1</div><div class="q">Here the term means that once the descriptive facts about two acts are settled, their moral status is settled too. Two acts can’t differ only in being right or wrong.</div></div>
+        </div>
+      </section>
+
+      <!-- READER -->
+      <section class="screen" id="s-reader">
+        <div class="reader-top" id="rtop">
+          <button class="iconbtn" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+          <div class="ttl">Supervenience</div>
+          <button class="iconbtn" data-demo="toc" aria-label="Sections"><svg class="i"><use href="#i-list"/></svg></button>
+          <button class="iconbtn" data-demo="aa" aria-label="Text settings"><svg class="i"><use href="#i-aa"/></svg></button>
+          <button class="iconbtn on" data-demo="save" aria-label="Bookmark"><svg class="i"><use href="#i-bookmark-f"/></svg></button>
+          <button class="iconbtn" data-act="more" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+        </div>
+        <div class="rail" id="rail"></div>
+        <div class="reader-scroll" id="rscroll">
+          <article class="reader" id="reader">
+            <div class="hint" id="hint"><svg class="i sm"><use href="#i-lookup"/></svg><span>Select any word or phrase to highlight it, add a note, or look it up without leaving the page.</span><button aria-label="Dismiss" data-act="hint"><svg class="i sm"><use href="#i-close"/></svg></button></div>
+
+            <header class="entry-head" data-sec="Preamble">
+              <h1>Supervenience</h1>
+              <p class="byline">M. Hale and R. Okafor</p>
+              <p class="pub">First published Mon Jul 25, 2005; substantive revision Mon Dec 4, 2023</p>
+            </header>
+
+            <div data-sec="Preamble" data-min="2">
+              <p>Supervenience is a relation of dependence between sets of properties or facts. Roughly, one set of properties A supervenes on another set B when there can be no difference in A without some difference in B. The idea is easiest to grasp through examples: two pictures that match dot for dot cannot differ in what they depict, and two people who are physically identical cannot, many philosophers hold, differ in what they think or feel.</p>
+              <p>The appeal of supervenience lies in its modesty. It records that one family of facts covaries with another, while staying neutral on why. That neutrality has made it a favoured tool in debates about the mind, morality and aesthetics, and also a target for those who think it says too little.</p>
+            </div>
+
+            <div data-sec="1. Introduction" data-min="3" data-level="2">
+              <h2 id="intro">1. Introduction</h2>
+              <p>The term entered contemporary philosophy through ethics. Writers on moral language observed that if one act is wrong and another is right, there must be some further difference between them: two acts cannot differ only in their rightness.<sup><a class="fn" data-fn="1">1</a></sup> Whatever moral properties are, they seem to be fixed once the descriptive facts are fixed.</p>
+              <p>The idea was later put to work in the philosophy of mind, where it promised a way to be a physicalist without claiming that mental states are identical to brain states. If the mental supervenes on the physical, then fixing the physical facts fixes the mental facts, even if no mental property can be defined in physical terms. Whether this promise can be kept is one of the questions this entry examines (see the entry on <a class="x" data-x="mental-causation">mental causation</a>).</p>
+            </div>
+
+            <div data-sec="2. Varieties of supervenience" data-min="1" data-level="2">
+              <h2 id="varieties">2. Varieties of supervenience</h2>
+              <p>Supervenience claims differ along two axes: the strength of the modal operator involved, and whether the claim concerns individuals or whole worlds.</p>
+            </div>
+
+            <div data-sec="2.1 Weak and strong supervenience" data-min="4" data-level="3">
+              <h3 id="weak-strong">2.1 Weak and strong supervenience</h3>
+              <p>A-properties weakly supervene on B-properties if and only if, within any possible world, any two things that share their B-properties also share their A-properties. <mark class="yellow has-note" data-hid="h1">Weak supervenience allows that the pattern of dependence could have been different</mark>: in another world, the same B-properties might go with different A-properties.</p>
+              <p>Strong supervenience closes this gap. It requires that any two things, whether in the same world or in different worlds, that are alike in B-properties are alike in A-properties.<sup><a class="fn" data-fn="2">2</a></sup> Most philosophers who invoke supervenience to express physicalism have something at least this strong in mind, since weak supervenience is compatible with the mental floating free of the physical across worlds.</p>
+            </div>
+
+            <div data-sec="2.2 Global supervenience" data-min="4" data-level="3">
+              <h3 id="global">2.2 Global supervenience</h3>
+              <p>Global supervenience compares entire worlds rather than individuals: any two worlds alike in their distribution of B-properties are alike in their distribution of A-properties. It accommodates properties that depend on an object’s surroundings, such as being a planet or being a sunburn, which individual supervenience handles poorly.</p>
+              <p>It is a further question whether global supervenience entails strong supervenience. Early arguments suggested the two were equivalent; later work showed that the answer depends on how worlds are compared and on whether relations are included among the base properties.</p>
+            </div>
+
+            <div data-sec="3. Supervenience and physicalism" data-min="5" data-level="2">
+              <h2 id="physicalism">3. Supervenience and physicalism</h2>
+              <p><a class="x" data-x="physicalism">Physicalism</a> is often summarised as the thesis that everything supervenes on the physical. The slogan faces three well-known difficulties. First, supervenience is not obviously sufficient: an emergentist who holds that mental properties are new and irreducible may still accept that they covary necessarily with physical ones. Second, it may not be necessary, if physicalism is a contingent thesis. Third, <mark class="green" data-hid="h2">the relation says nothing about explanation</mark>: it tells us that the physical fixes the mental, but not how.</p>
+              <p>For these reasons, many recent authors treat supervenience as a symptom of the dependence they care about rather than as its analysis, and look to notions such as grounding or realization to say what the dependence consists in.<sup><a class="fn" data-fn="3">3</a></sup></p>
+              <p>None of this makes supervenience idle. A supervenience claim is often the first thing one can establish about a domain, and it constrains every later theory: whatever grounding or realization turns out to be, it must deliver the covariation that supervenience describes.</p>
+            </div>
+
+            <div class="tail" data-sec="Bibliography and related entries" data-min="1" data-level="2">
+              <details><summary>Bibliography <span class="muted">42 works</span></summary><ul><li>Hale, M., 1998, “Covariance and Dependence”, <i>Journal of Placeholder Studies</i>, 12: 101–130.</li><li>Okafor, R., 2011, <i>Worlds Apart: Essays on Global Supervenience</i>, Oxford: Mockup Press.</li></ul></details>
+              <details><summary>Related entries <span class="muted">6</span></summary><ul><li><a class="x" data-x="physicalism">physicalism</a></li><li><a class="x" data-x="mental-causation">mental causation</a></li><li><a class="x" data-x="grounding">metaphysical grounding</a></li></ul></details>
+            </div>
+          </article>
+        </div>
+        <div class="reader-foot" id="rfoot"><span class="sec" id="rfSec">Preamble</span><b id="rfPct">0%</b></div>
+      </section>
+    </div>
+
+    <nav class="tabbar" id="tabbar">
+      <button data-go="home"><svg class="i"><use href="#i-home"/></svg>Home</button>
+      <button data-go="search"><svg class="i"><use href="#i-search"/></svg>Search</button>
+      <button data-go="library"><svg class="i"><use href="#i-library"/></svg>Library</button>
+      <button data-go="notebook"><svg class="i"><use href="#i-notebook"/></svg>Notebook</button>
+    </nav>
+
+    <div class="selbar" id="selbar">
+      <div class="dots">
+        <button class="dot" style="background:var(--hl-yellow)" data-hl="yellow" aria-label="Yellow highlight"></button>
+        <button class="dot" style="background:var(--hl-green)" data-hl="green" aria-label="Green highlight"></button>
+        <button class="dot" style="background:var(--hl-blue)" data-hl="blue" aria-label="Blue highlight"></button>
+        <button class="dot" style="background:var(--hl-pink)" data-hl="pink" aria-label="Pink highlight"></button>
+      </div>
+      <button class="act" data-sel="note"><svg class="i"><use href="#i-note"/></svg>Note</button>
+      <button class="act key" data-sel="lookup"><svg class="i"><use href="#i-lookup"/></svg>Look up</button>
+      <button class="act" data-sel="concept"><svg class="i"><use href="#i-concept"/></svg>Concept</button>
+      <button class="act" data-sel="copy"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<button class="mobile-menu" id="mobileMenu" aria-label="Mockup menu"><svg class="i"><use href="#i-menu"/></svg></button>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const phone = $('#phone');
+const ic = (id, cls = 'i') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ───── Theme ───── */
+const THEMES = [
+  { id: 'light', name: 'Light', bg: '#FBFBF9', fg: '#1B1E22' },
+  { id: 'sepia', name: 'Sepia', bg: '#F3ECDD', fg: '#3A2F22' },
+  { id: 'dark', name: 'Dark', bg: '#17191C', fg: '#DADDD7' },
+  { id: 'amoled', name: 'AMOLED', bg: '#000000', fg: '#C6CAC4' },
+];
+let theme = (() => { try { return localStorage.getItem('pr-theme'); } catch { return null; } })()
+  || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function themeButtons(cls) {
+  return THEMES.map(t => `<button data-theme-set="${t.id}" class="${t.id === theme ? 'on' : ''}"><span class="sw" style="background:${t.bg};color:${t.fg}">Aa</span>${t.name}</button>`).join('');
+}
+function setTheme(t) {
+  theme = t;
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('pr-theme', t); } catch {}
+  $('#panelThemes').innerHTML = themeButtons();
+  $$('.themes').forEach(el => el.innerHTML = themeButtons());
+}
+setTheme(theme);
+
+/* ───── Navigation ───── */
+let current = 'home', prev = 'home';
+function go(name) {
+  if (name !== current) prev = current;
+  current = name;
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  phone.classList.toggle('reading', name === 'reader');
+  $$('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.go === name || (name === 'concept' && b.dataset.go === 'notebook')));
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+  closeSheet(); hideSel();
+  if (name === 'reader') requestAnimationFrame(layoutRail);
+  $('#panel').classList.remove('open');
+}
+
+/* ───── Toast ───── */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+/* ───── Sheet ───── */
+function openSheet(html) {
+  const sh = $('#sheet');
+  sh.innerHTML = '<div class="grab"></div>' + html;
+  sh.classList.add('on'); $('#scrim').classList.add('on');
+  hideSel();
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on');
+  clearInterval(streamT);
+}
+$('#scrim').addEventListener('click', closeSheet);
+
+const head = (title, sub = '', extra = '') => `<div class="sh-head"><div class="tt"><h3>${title}</h3>${sub ? `<div class="sub">${sub}</div>` : ''}</div>${extra}<button class="iconbtn" data-close aria-label="Close">${ic('close')}</button></div>`;
+
+/* ───── Data ───── */
+const FOOTNOTES = {
+  1: 'The observation is usually traced to mid-twentieth-century discussions of “good” and “right” in metaethics, though the word itself was used earlier in debates about emergence.',
+  2: 'Formally: necessarily, for any x and y, if x and y share all B-properties, then x and y share all A-properties. Where the second “necessarily” sits is what separates the strong version from the weak one.',
+  3: 'See the entries on <a class="x" data-x="grounding">metaphysical grounding</a> and multiple realizability for two influential alternatives.',
+};
+const ENTRIES = {
+  'mental-causation': { t: 'Mental Causation', a: 'Revised Mar 2024', x: 'Mental causation is the process by which mental events, such as a decision or a pang of hunger, bring about physical events, such as the movement of an arm. Its possibility is a central puzzle for any view on which the mental is not identical to the physical.' },
+  'physicalism': { t: 'Physicalism', a: 'Revised May 2024', x: 'Physicalism is the thesis that everything is physical, or, as it is sometimes put, that there is nothing over and above the physical. Much of the debate concerns how to state the thesis precisely.' },
+  'grounding': { t: 'Metaphysical Grounding', a: 'Revised Oct 2023', x: 'Grounding is a relation of non-causal determination: the way in which some facts hold in virtue of others. It is often presented as the notion that supervenience was trying, and failing, to capture.' },
+};
+const LOOKUP = {
+  supervenience: {
+    sep: [
+      { t: 'Supervenience', pinned: 'You are reading this', x: 'A set of properties A supervenes upon another set B just in case no two things can differ with respect to A-properties without also differing with respect to their B-properties.' },
+      { t: 'Supervenience in Ethics', x: 'The claim that the moral supervenes on the natural is one of the few points of near-consensus in metaethics.' },
+      { t: 'Physicalism', sub: 'Section 3', x: 'Supervenience physicalism: everything supervenes on the physical, and its difficulties.' },
+      { t: 'Anomalous Monism', x: 'Davidson’s view combines token identity with the supervenience of the mental on the physical.' },
+    ],
+    dict: { pos: 'noun', lbl: 'philosophy', defs: ['A relation between sets of properties such that there cannot be a difference in one set without a difference in the other.', 'The state of supervening; dependence of one set of facts on another.'] },
+    explain: {
+      here: '“Supervenience” here names the claim that the higher-level facts (moral, or mental) are fixed by the lower-level ones (descriptive, or physical). If two acts are alike in every descriptive way, they must be alike in being right or wrong.',
+      general: 'A dependence relation: no change in A without some change in B.',
+      watch: 'Supervenience says that B fixes A, not why. That gap is exactly what Section 3 is about.',
+      next: ['Physicalism', 'Metaphysical Grounding', 'Supervenience in Ethics'],
+    },
+  },
+};
+function lookupData(term) {
+  const k = term.toLowerCase().replace(/[^a-z\- ]/g, '').trim();
+  if (LOOKUP[k]) return LOOKUP[k];
+  const cap = term.charAt(0).toUpperCase() + term.slice(1);
+  return {
+    sep: [
+      { t: cap, x: `No entry has this exact title. These entries discuss “${term}”:` , none: true },
+      { t: 'Physicalism', x: `…mentions “${term}” in section 2, in the course of stating the thesis precisely…` },
+      { t: 'Emergent Properties', x: `…discusses “${term}” alongside the view that higher-level properties are novel…` },
+    ],
+    dict: null,
+    explain: {
+      here: `Here “${term}” is used in the technical sense discussed in this section. It refers to the relationship the authors are setting up between the two families of properties, A and B, rather than its everyday meaning.`,
+      general: `A canned example. In the app this would be written by the AI from the paragraph you selected.`,
+      watch: '',
+      next: ['Physicalism', 'Emergent Properties'],
+    },
+  };
+}
+
+/* ───── Search ───── */
+const RESULTS = [
+  { t: 'Supervenience', a: 'M. Hale and R. Okafor', sn: 'A set of properties A <mark>supervenes</mark> upon another set B just in case no two things can differ with respect to A-properties…', open: 'supervenience' },
+  { t: 'Supervenience in Ethics', a: 'T. Example', sn: 'That the moral <mark>supervenes</mark> on the natural is among the least controversial claims in metaethics…' },
+  { t: 'Moral Non-Naturalism', a: 'S. Example', sn: '…non-naturalists must explain why moral properties <mark>supervene</mark> on natural ones without being identical to them…' },
+  { t: 'Physicalism', a: 'D. Example', sn: '…the thesis that everything <mark>supervenes</mark> on the physical, and why this may not be enough…' },
+  { t: 'Anomalous Monism', a: 'J. Example', sn: '…combines token identity with the <mark>supervenience</mark> of the mental on the physical…' },
+];
+function renderResults() {
+  const q = $('#q').value.trim();
+  $('#results').innerHTML = q ? `<div class="muted" style="font-size:13px;margin-bottom:4px">${189} entries mention “${esc(q)}”</div>` + RESULTS.map(r =>
+    `<button class="result" data-open="${r.open || 'other'}"><div class="t">${r.t}</div><div class="a">${r.a}</div><div class="sn">${r.sn}</div></button>`).join('')
+    : '<div class="empty">Search titles and full text of every entry.</div>';
+}
+$('#q').addEventListener('input', renderResults);
+renderResults();
+
+/* ───── Library ───── */
+const LIB = [
+  { kind: 'folder', name: 'Philosophy of mind', open: true, kids: [
+    { kind: 'entry', name: 'Supervenience', open: 'supervenience', p: 41 },
+    { kind: 'entry', name: 'Physicalism', p: 100 },
+    { kind: 'entry', name: 'Mental Causation', p: 0, revised: true },
+    { kind: 'concept', name: 'Supervenience', note: '5 items' },
+  ]},
+  { kind: 'folder', name: 'Ethics 101', open: true, kids: [
+    { kind: 'folder', name: 'Week 3', open: true, kids: [
+      { kind: 'entry', name: 'Kant’s Moral Philosophy', p: 12, revised: true, kids: [ { kind: 'section', name: '5. The Categorical Imperative' } ] },
+      { kind: 'entry', name: 'Consequentialism', p: 100 },
+    ]},
+    { kind: 'folder', name: 'Week 4', open: false, kids: [
+      { kind: 'entry', name: 'Virtue Ethics', p: 0 },
+      { kind: 'entry', name: 'Moral Particularism', p: 0, revised: true },
+    ]},
+  ]},
+  { kind: 'folder', name: 'Thesis research', open: false, kids: [
+    { kind: 'entry', name: 'Metaphysical Grounding', p: 64 },
+    { kind: 'entry', name: 'Emergent Properties', p: 20 },
+    { kind: 'concept', name: 'Supervenience', note: '5 items' },
+    { kind: 'concept', name: 'Realization', note: '2 items' },
+  ]},
+  { kind: 'folder', name: 'Unfiled', inbox: true, open: false, kids: [
+    { kind: 'entry', name: 'Weakness of Will', p: 0 },
+    { kind: 'entry', name: 'Personal Identity', p: 8 },
+    { kind: 'entry', name: 'Free Will', p: 0 },
+  ]},
+];
+function stats(node) {
+  let n = 0, read = 0, rev = false;
+  (node.kids || []).forEach(k => {
+    if (k.kind === 'folder') { const s = stats(k); n += s.n; read += s.read; rev = rev || s.rev; }
+    else if (k.kind === 'entry' || k.kind === 'concept') { n++; if (k.p === 100) read++; if (k.revised) rev = true; }
+  });
+  return { n, read, rev };
+}
+function renderTree() {
+  const out = [];
+  const walk = (nodes, depth, path) => nodes.forEach((nd, i) => {
+    const id = path + '.' + i;
+    const pad = `style="padding-left:${depth * 18}px"`;
+    if (nd.kind === 'folder') {
+      const s = stats(nd);
+      out.push(`<button class="trow folder" data-fold="${id}" ${pad}><span class="chev ${nd.open ? 'open' : ''}">${ic('chev', 'i sm')}</span><span class="ico">${ic(nd.inbox ? 'notebook' : 'library')}</span><span class="nm"><div class="t">${nd.name}</div></span>${s.rev ? '<span class="rdot" title="Contains revised entries"></span>' : ''}<span class="cnt">${nd.inbox ? s.n : `${s.read} of ${s.n} read`}</span></button>`);
+      if (nd.open) walk(nd.kids, depth + 1, id);
+    } else if (nd.kind === 'entry') {
+      const tick = nd.p === 100 ? `<span class="tick done">${ic('check', 'i sm').replace('class="i sm"', 'class="i sm" style="width:12px;height:12px;stroke-width:2.6"')}</span>` : nd.p > 0 ? `<span class="tick part" style="--p:${nd.p}%"></span>` : '<span class="tick"></span>';
+      out.push(`<button class="trow entry" data-open="${nd.open || 'other'}" ${pad}><span class="chev"></span>${tick}<span class="nm"><div class="t">${nd.name}</div></span>${nd.revised ? '<span class="badge">Revised</span>' : ''}${nd.p > 0 && nd.p < 100 ? `<span class="cnt">${nd.p}%</span>` : ''}</button>`);
+      if (nd.kids) walk(nd.kids, depth + 1, id);
+    } else if (nd.kind === 'section') {
+      out.push(`<button class="trow section" data-open="other" ${pad}><span class="chev"></span><span class="ico">${ic('bookmark', 'i sm')}</span><span class="nm"><div class="t">${nd.name}</div></span></button>`);
+    } else if (nd.kind === 'concept') {
+      out.push(`<button class="trow concept" data-go="concept" ${pad}><span class="chev"></span><span class="ico">${ic('concept', 'i sm')}</span><span class="nm"><div class="t">${nd.name}</div></span><span class="cnt">${nd.note}</span></button>`);
+    }
+  });
+  walk(LIB, 0, 'r');
+  $('#tree').innerHTML = out.join('');
+}
+function nodeAt(id) {
+  const parts = id.split('.').slice(1).map(Number);
+  let list = LIB, nd;
+  parts.forEach(i => { nd = list[i]; list = nd.kids; });
+  return nd;
+}
+renderTree();
+
+/* ───── Notebook ───── */
+const HLS = [
+  { c: 'yellow', q: 'Weak supervenience allows that the pattern of dependence could have been different', n: 'This is why weak supervenience can’t express physicalism. Compare with strong, next paragraph.', w: 'Supervenience, 2.1', open: 'supervenience' },
+  { c: 'green', q: 'the relation says nothing about explanation', w: 'Supervenience, 3', open: 'supervenience' },
+  { c: 'blue', q: 'Act only according to that maxim through which you can at the same time will that it should become a universal law.', n: 'Formula of universal law. Check how this differs from the humanity formula.', w: 'Kant’s Moral Philosophy, 5' },
+  { c: 'pink', q: 'The agent judges that another course of action would be better, all things considered, yet does not take it.', w: 'Weakness of Will, 1' },
+];
+let nbTab = 'hl';
+function renderNotebook() {
+  $$('#nbSeg button').forEach(b => b.classList.toggle('on', b.dataset.nb === nbTab));
+  let h = '';
+  if (nbTab === 'hl') {
+    h = `<label class="searchbox" style="margin-bottom:10px">${ic('search', 'i sm')}<input placeholder="Search highlights and notes"></label>
+      <div class="chips" style="margin-bottom:8px"><span class="chip on">All</span>${['yellow','green','blue','pink'].map(c => `<span class="chip"><span class="cdot" style="--c:var(--hl-${c})"></span></span>`).join('')}<span class="chip">Philosophy of mind</span></div>`
+      + HLS.map(x => `<button class="hl-card" style="--c:var(--hl-${x.c})" data-open="${x.open || 'other'}"><div class="q">“${x.q}”</div>${x.n ? `<div class="n">${x.n}</div>` : ''}<div class="w">${x.w}</div></button>`).join('');
+  } else if (nbTab === 'notes') {
+    h = [
+      { t: 'Supervenience', n: 'Main question to come back to: is supervenience enough for physicalism? The entry says no, for three reasons. Grounding is the alternative to read next.', w: 'Note on the entry', open: 'supervenience' },
+      { t: 'Kant’s Moral Philosophy', n: 'Formula of universal law. Check how this differs from the humanity formula.', w: 'On a highlight in section 5' },
+    ].map(x => `<button class="hl-card" style="--c:var(--rule)" data-open="${x.open || 'other'}"><div class="q" style="font-weight:600">${x.t}</div><div class="n" style="border:0;padding:0;font-size:14.5px;color:var(--ink)">${x.n}</div><div class="w">${x.w}</div></button>`).join('');
+  } else {
+    h = `<button class="btn ghost" style="width:100%;margin-bottom:8px">${ic('plus', 'i sm')}New concept</button>` + [
+      ['Supervenience', '3 passages, 1 definition, 1 explanation'],
+      ['Categorical imperative', '4 passages'],
+      ['Akrasia', '2 passages, 1 definition'],
+      ['Realization', '2 passages'],
+    ].map(([t, s]) => `<button class="con-row" data-go="concept"><span style="color:var(--accent)">${ic('concept')}</span><span style="flex:1"><div class="t">${t}</div><div class="s">${s}</div></span>${ic('chev', 'i sm')}</button>`).join('');
+  }
+  $('#nbBody').innerHTML = h;
+}
+renderNotebook();
+
+/* ───── Reader: rail, progress, top bar ───── */
+const rscroll = $('#rscroll');
+let secs = [];
+function layoutRail() {
+  const els = $$('#reader [data-sec]').filter(e => !e.classList.contains('entry-head'));
+  const head = $('#reader .entry-head');
+  const total = rscroll.scrollHeight;
+  secs = els.map((el, i) => {
+    const top = i === 0 ? 0 : el.offsetTop;
+    const next = els[i + 1];
+    const bottom = next ? next.offsetTop : total;
+    return { el, name: el.dataset.sec, level: +(el.dataset.level || 2), min: +(el.dataset.min || 1), top, bottom };
+  });
+  const rail = $('#rail');
+  const railH = rail.clientHeight - (secs.length - 1) * 3;
+  const sum = secs.reduce((a, s) => a + (s.bottom - s.top), 0);
+  rail.innerHTML = secs.map((s, i) => `<div class="seg-r" data-i="${i}" style="height:${Math.max(10, (s.bottom - s.top) / sum * railH)}px"><div class="f"></div></div>`).join('');
+  // highlight ticks
+  $$('#reader mark').forEach(m => {
+    const i = secs.findIndex(s => m.closest('[data-sec]') === s.el);
+    if (i < 0) return;
+    const s = secs[i], seg = rail.children[i];
+    const y = (offsetIn(m) - s.top) / (s.bottom - s.top) * seg.clientHeight;
+    const cls = [...m.classList].find(c => ['yellow','green','blue','pink'].includes(c));
+    seg.insertAdjacentHTML('beforeend', `<span class="tickm" style="top:${Math.max(0, y)}px;background:var(--hl-${cls});${theme.startsWith('l') || theme === 'sepia' ? 'filter:saturate(2.2) brightness(.85)' : 'filter:saturate(1.8) brightness(1.6)'}"></span>`);
+  });
+  updateProgress();
+}
+function offsetIn(el) { let y = 0; while (el && el !== rscroll) { y += el.offsetTop; el = el.offsetParent; } return y; }
+let lastY = 0;
+function updateProgress() {
+  const y = rscroll.scrollTop, vh = rscroll.clientHeight, max = rscroll.scrollHeight - vh;
+  const probe = y + vh * 0.35;
+  let cur = 0;
+  secs.forEach((s, i) => {
+    const f = Math.min(1, Math.max(0, (y + vh - s.top) / (s.bottom - s.top)));
+    const seg = $('#rail').children[i];
+    if (!seg) return;
+    seg.querySelector('.f').style.height = (f * 100) + '%';
+    if (probe >= s.top) cur = i;
+    s.f = y >= max - 4 ? 1 : f;
+  });
+  $$('#rail .seg-r').forEach((seg, i) => seg.classList.toggle('cur', i === cur));
+  const pct = Math.round(max > 0 ? y / max * 100 : 0);
+  $('#rfSec').textContent = secs[cur] ? secs[cur].name : '';
+  $('#rfPct').textContent = pct + '%';
+  const top = $('#rtop');
+  top.classList.toggle('scrolled', y > 90);
+  if (y > lastY + 6 && y > 120 && !$('#sheet').classList.contains('on')) top.classList.add('hide');
+  else if (y < lastY - 6) top.classList.remove('hide');
+  lastY = y;
+}
+rscroll.addEventListener('scroll', () => { updateProgress(); positionSel(); }, { passive: true });
+window.addEventListener('resize', () => current === 'reader' && layoutRail());
+document.fonts && document.fonts.ready.then(() => current === 'reader' && layoutRail());
+$('#rail').addEventListener('click', e => {
+  const seg = e.target.closest('.seg-r'); if (!seg) return;
+  jumpTo(+seg.dataset.i);
+});
+function jumpTo(i) {
+  const s = secs[i]; if (!s) return;
+  rscroll.scrollTo({ top: Math.max(0, s.top - (i === 0 ? 0 : 56)), behavior: 'smooth' });
+  $('#rtop').classList.remove('hide');
+}
+
+/* ───── Mini rails on Home ───── */
+function miniRail(el, sections, pct) {
+  const tot = sections.reduce((a, b) => a + b, 0);
+  let acc = 0; const target = pct / 100 * tot;
+  el.innerHTML = sections.map(w => { const f = Math.min(1, Math.max(0, (target - acc) / w)); acc += w; return `<i style="flex:${w}"><b style="width:${f * 100}%"></b></i>`; }).join('');
+}
+miniRail($('[data-mini="supervenience"]'), [2, 3, 1, 4, 4, 5, 1], 41);
+miniRail($('[data-mini="kant"]'), [2, 6, 5, 7, 9, 6, 8, 4, 3], 12);
+
+/* ───── Selection ───── */
+let savedRange = null;
+const selbar = $('#selbar');
+function hideSel() { selbar.classList.remove('on'); }
+function positionSel() {
+  if (!selbar.classList.contains('on') || !savedRange) return;
+  const r = savedRange.getBoundingClientRect(), p = phone.getBoundingClientRect();
+  const w = selbar.offsetWidth, h = selbar.offsetHeight;
+  let x = r.left - p.left + r.width / 2 - w / 2;
+  x = Math.max(8, Math.min(p.width - w - 8, x));
+  let y = r.top - p.top - h - 12;
+  if (y < 56) y = r.bottom - p.top + 12;
+  selbar.style.left = x + 'px'; selbar.style.top = y + 'px';
+  const hidden = r.bottom < p.top + 50 || r.top > p.bottom - 40;
+  selbar.style.visibility = hidden ? 'hidden' : 'visible';
+}
+function checkSel() {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) { if (!selbar.matches(':hover')) hideSel(); return; }
+  const r = sel.getRangeAt(0);
+  if (!$('#reader').contains(r.commonAncestorContainer) || r.toString().trim().length < 2) return;
+  savedRange = r.cloneRange();
+  selbar.classList.add('on'); positionSel();
+}
+let selT;
+document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(checkSel, 180); });
+selbar.addEventListener('mousedown', e => e.preventDefault());
+
+let hid = 10;
+const HLDATA = { h1: { c: 'yellow', note: HLS[0].n }, h2: { c: 'green', note: '' } };
+function wrapRange(range, color, note) {
+  const id = 'h' + (++hid);
+  const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => range.intersectsNode(n) && n.textContent.trim() !== '' ? 1 : 2 });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    if (n.parentNode.closest('mark, sup, h1, h2, h3')) return;
+    const s = n === range.startContainer ? range.startOffset : 0;
+    const e = n === range.endContainer ? range.endOffset : n.length;
+    if (s >= e) return;
+    let t = n; if (s > 0) t = t.splitText(s); if (e - s < t.length) t.splitText(e - s);
+    const m = document.createElement('mark'); m.className = color + (note ? ' has-note' : ''); m.dataset.hid = id;
+    t.parentNode.insertBefore(m, t); m.appendChild(t);
+  });
+  HLDATA[id] = { c: color, note: note || '' };
+  getSelection().removeAllRanges(); hideSel();
+  setTimeout(layoutRail, 30);
+  return id;
+}
+function selText() { return savedRange ? savedRange.toString().replace(/\s+/g, ' ').trim() : ''; }
+function contextOf(range) {
+  const p = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentNode).closest('p');
+  const sec = range.startContainer.parentNode.closest('[data-sec]');
+  return { para: p ? p.textContent : '', sec: sec ? sec.dataset.sec : '' };
+}
+
+/* ───── Lookup sheet ───── */
+let streamT;
+function openLookup(term, ctx) {
+  const d = lookupData(term);
+  openSheet(head(esc(term), ctx.sec ? `Selected in ${esc(ctx.sec)}` : '') +
+    `<div class="tabs" id="lkTabs"><button class="on" data-lk="sep">${ic('book')}SEP</button><button data-lk="dict">${ic('dict')}Dictionary</button><button data-lk="explain">${ic('spark')}Explain</button></div>
+     <div class="sh-body" id="lkBody" style="padding-top:6px"></div>
+     <div class="sh-foot"><button class="btn primary" data-act="saveconcept" data-term="${esc(term)}">${ic('concept', 'i sm')}Save as concept</button></div>`);
+  const body = $('#lkBody');
+  const show = tab => {
+    $$('#lkTabs button').forEach(b => b.classList.toggle('on', b.dataset.lk === tab));
+    clearInterval(streamT);
+    if (tab === 'sep') {
+      body.innerHTML = d.sep.map(r => r.none ? `<div class="muted" style="font-size:13.5px;padding:12px 0 4px">${r.x}</div>` :
+        `<button class="lk-item" data-x="${r.t === 'Physicalism' ? 'physicalism' : r.t === 'Supervenience' ? '' : 'grounding'}"><div class="t">${r.t}${r.sub ? `<span class="muted" style="font-family:Schibsted Grotesk;font-size:13px;font-weight:400">${r.sub}</span>` : ''}${r.pinned ? `<span class="pinned">${r.pinned}</span>` : ''}</div><div class="x">${r.x}</div></button>`).join('');
+    } else if (tab === 'dict') {
+      body.innerHTML = d.dict ? `<div class="dict"><div class="pos">${d.dict.pos}</div><ol>${d.dict.defs.map((x, i) => `<li>${i === 0 ? `<span class="lbl">(${d.dict.lbl}) </span>` : ''}${x}</li>`).join('')}</ol><div class="attrib">From Wiktionary, CC BY-SA 4.0</div></div>`
+        : `<div class="empty">Wiktionary has no entry for “${esc(term)}”.<br>Try the SEP tab, or Explain for its meaning in this passage.</div>`;
+    } else {
+      const ex = d.explain;
+      const hl = ctx.para.replace(new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '<b>$1</b>');
+      body.innerHTML = `<div class="ctx">${hl.length > 330 ? hl.slice(0, Math.max(0, hl.indexOf('<b>') - 120)).replace(/^.*?\s/, '…') + hl.slice(Math.max(0, hl.indexOf('<b>') - 120), hl.indexOf('<b>') + 200) + '…' : hl}</div>
+        <div id="exOut"><button class="btn primary" style="width:100%" id="exGo">${ic('spark', 'i sm')}Explain in this passage</button>
+        <div class="cost">Sends this paragraph to Claude using your API key.</div></div>`;
+      $('#exGo').onclick = () => stream(ex);
+    }
+  };
+  $('#lkTabs').onclick = e => { const b = e.target.closest('[data-lk]'); if (b) show(b.dataset.lk); };
+  show('sep');
+}
+function stream(ex) {
+  const out = $('#exOut');
+  const parts = [['h', 'In this passage'], ['p', ex.here], ['h', 'In general'], ['p', ex.general]];
+  if (ex.watch) parts.push(['h', 'Watch for'], ['p', ex.watch]);
+  out.innerHTML = '<div class="explain" id="exText"></div>';
+  const el = $('#exText');
+  let pi = 0, wi = 0, words = [];
+  let node = null;
+  streamT = setInterval(() => {
+    if (!node) {
+      if (pi >= parts.length) {
+        clearInterval(streamT);
+        el.insertAdjacentHTML('beforeend', `<h4>Read next</h4><div class="next-reads">${ex.next.map(n => `<button class="chip" data-x="${n === 'Physicalism' ? 'physicalism' : 'grounding'}">${n}</button>`).join('')}</div><div class="cost">Saved with this passage. Opening it again is free and works offline.</div>`);
+        return;
+      }
+      const [tag, txt] = parts[pi];
+      node = document.createElement(tag === 'h' ? 'h4' : 'p'); el.appendChild(node);
+      words = txt.split(' '); wi = 0;
+      if (tag === 'h') { node.textContent = txt; node = null; pi++; return; }
+    }
+    node.textContent += (wi ? ' ' : '') + words[wi++];
+    if (wi >= words.length) { node = null; pi++; }
+  }, 32);
+}
+
+/* ───── Other sheets ───── */
+function openFootnote(n) {
+  openSheet(head(`Note ${n}`, 'Supervenience') + `<div class="sh-body"><p style="font-family:Literata,serif;font-size:16.5px;line-height:1.62;margin:4px 0 0">${FOOTNOTES[n]}</p></div>`);
+}
+function openEntryPreview(key) {
+  const e = ENTRIES[key]; if (!e) return;
+  openSheet(head(e.t, e.a) + `<div class="sh-body"><p style="font-family:Literata,serif;font-size:16.5px;line-height:1.62;margin:4px 0 0">${e.x}</p></div>
+    <div class="sh-foot"><button class="btn ghost" data-toast="Saved to Unfiled">${ic('bookmark', 'i sm')}Save</button><button class="btn primary" data-toast="Opens on top. Back returns you here.">${ic('book', 'i sm')}Open entry</button></div>`);
+}
+const R = $('#reader');
+const FONTS = [['Literata', 'Default'], ['Source Serif 4', 'Classic'], ['EB Garamond', 'Bookish'], ['Atkinson Hyperlegible', 'Easier reading']];
+const RS = { font: 'Literata', size: 18, lh: 1.68, margin: 'Normal', align: 'left' };
+function applyReader() {
+  R.style.setProperty('--r-font', `"${RS.font}"`);
+  R.style.setProperty('--r-size', RS.size + 'px');
+  R.style.setProperty('--r-lh', RS.lh);
+  R.style.setProperty('--r-margin', { Narrow: '18px', Normal: '28px', Wide: '40px' }[RS.margin]);
+  R.style.setProperty('--r-align', RS.align === 'left' ? 'left' : 'justify');
+  requestAnimationFrame(layoutRail);
+}
+function openAa() {
+  const opts = (key, vals) => `<div class="opts">${vals.map(([v, l]) => `<button data-rs="${key}" data-v="${v}" class="${RS[key] === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  openSheet(head('Text', 'Applies to every entry') + `<div class="sh-body">
+    <div class="set-row"><div class="lab">Theme</div><div class="themes">${themeButtons()}</div></div>
+    <div class="set-row"><div class="lab">Font</div><div class="fonts">${FONTS.map(([f, s]) => `<button data-rs="font" data-v="${f}" class="${RS.font === f ? 'on' : ''}" style="font-family:'${f}'">${f.replace(' 4', '').replace(' Hyperlegible', '')}<small>${s}</small></button>`).join('')}</div></div>
+    <div class="set-row"><div class="lab">Size <b id="szv">${RS.size}</b></div><div class="stepper"><button data-step="-1" style="font-size:14px">A</button><input type="range" min="14" max="26" step="1" value="${RS.size}" id="szr"><button data-step="1" style="font-size:21px">A</button></div></div>
+    <div class="set-row"><div class="lab">Line spacing <b id="lhv">${RS.lh.toFixed(2)}</b></div><div class="stepper"><input type="range" min="1.35" max="2.1" step=".05" value="${RS.lh}" id="lhr"></div></div>
+    <div class="set-row"><div class="lab">Margins</div>${opts('margin', [['Narrow', 'Narrow'], ['Normal', 'Normal'], ['Wide', 'Wide']])}</div>
+    <div class="set-row"><div class="lab">Alignment</div>${opts('align', [['left', 'Left'], ['justify', 'Justified']])}</div>
+  </div>`);
+  $('#szr').oninput = e => { RS.size = +e.target.value; $('#szv').textContent = RS.size; applyReader(); };
+  $('#lhr').oninput = e => { RS.lh = +e.target.value; $('#lhv').textContent = RS.lh.toFixed(2); applyReader(); };
+}
+function openToc() {
+  layoutRail();
+  const curName = $('#rfSec').textContent;
+  openSheet(head('Sections', 'Supervenience, about 20 min') + `<div class="sh-body">${secs.map((s, i) => {
+    const f = s.f || 0;
+    const st = f >= .98 ? `<span class="st done">${ic('check', 'i sm').replace('class="i sm"', 'class="i sm" style="width:12px;height:12px;stroke-width:2.6"')}</span>` : f > 0.02 ? `<span class="st part" style="--p:${Math.round(f * 100)}%"></span>` : '<span class="st"></span>';
+    return `<button class="toc-item ${s.level === 3 ? 'sub' : ''} ${s.name === curName ? 'cur' : ''}" data-jump="${i}">${st}<span class="t">${s.name}</span><span class="m">${s.min} min</span></button>`;
+  }).join('')}</div>`);
+}
+const FOLDERS = [['Philosophy of mind', true, 0], ['Ethics 101', false, 0], ['Week 3', false, 1], ['Week 4', false, 1], ['Thesis research', false, 0]];
+function openSave() {
+  openSheet(head('Save to folders', 'Supervenience') + `<div class="sh-body">
+    <div class="switch" style="border-top:0" data-toggle><span>Only this section<br><span class="muted" style="font-size:13px" id="savesec">${$('#rfSec').textContent}</span></span><span class="tg"></span></div>
+    <div class="lab muted" style="font-size:13px;margin:10px 0 2px">Folders. An entry can be in more than one.</div>
+    ${FOLDERS.map(([n, on, d]) => `<button class="pick ${on ? 'on' : ''}" style="padding-left:${d * 22}px" data-pick><span class="box">${ic('check', 'i sm').replace('class="i sm"', 'class="i sm" style="width:14px;height:14px;stroke-width:2.6"')}</span><span class="nm">${n}</span></button>`).join('')}
+    <button class="pick" data-act="newfolder"><span class="box" style="border-style:dashed">${ic('plus', 'i sm').replace('class="i sm"', 'class="i sm" style="width:14px;height:14px"')}</span><span class="nm" style="color:var(--accent);font-weight:600">New folder</span></button>
+    <div class="lab muted" style="font-size:13px;margin:16px 0 8px">Why you saved it</div>
+    <textarea class="note" style="min-height:70px" placeholder="Optional"></textarea>
+  </div><div class="sh-foot"><button class="btn primary" data-act="dosave">Save</button></div>`);
+}
+function openNote(range) {
+  const q = range.toString().replace(/\s+/g, ' ').trim();
+  openSheet(head('Note', contextOf(range).sec) + `<div class="sh-body"><div class="quote" style="--c:var(--hl-yellow)">“${esc(q.length > 180 ? q.slice(0, 180) + '…' : q)}”</div><textarea class="note" id="noteTa" placeholder="What do you make of this passage?"></textarea></div>
+    <div class="sh-foot"><button class="btn primary" data-act="savenote">Save note</button></div>`);
+  setTimeout(() => $('#noteTa') && $('#noteTa').focus(), 300);
+}
+function openHighlight(id, el) {
+  const d = HLDATA[id] || { c: 'yellow', note: '' };
+  const text = $$(`mark[data-hid="${id}"]`).map(m => m.textContent).join('');
+  openSheet(head('Highlight', el.closest('[data-sec]').dataset.sec) + `<div class="sh-body">
+    <div class="quote" style="--c:var(--hl-${d.c})">“${esc(text)}”</div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">${['yellow','green','blue','pink'].map(c => `<button class="dot" data-recolor="${c}" data-id="${id}" style="width:30px;height:30px;border-radius:50%;background:var(--hl-${c});border:2px solid ${c === d.c ? 'var(--ink)' : 'var(--rule)'}" aria-label="${c}"></button>`).join('')}</div>
+    <textarea class="note" placeholder="Add a note">${d.note || ''}</textarea>
+  </div><div class="sh-foot"><button class="btn ghost" data-act="delhl" data-id="${id}">${ic('trash', 'i sm')}Remove</button><button class="btn ghost" data-act="saveconcept" data-term="${esc(text.slice(0, 40))}">${ic('concept', 'i sm')}Concept</button><button class="btn primary" data-close>Done</button></div>`);
+}
+function openConceptPicker(term) {
+  openSheet(head('Save as concept', `“${esc(term)}”`) + `<div class="sh-body">
+    <label class="searchbox" style="margin-bottom:6px">${ic('search', 'i sm')}<input value="${esc(term)}"></label>
+    <button class="con-row" data-act="conceptdone" data-c="${esc(term.charAt(0).toUpperCase() + term.slice(1))}" style="border-top:0"><span style="color:var(--accent)">${ic('plus')}</span><span style="flex:1"><div class="t">New concept “${esc(term)}”</div><div class="s">Starts with this passage</div></span></button>
+    ${[['Supervenience', '5 items'], ['Physicalism', '3 items'], ['Realization', '2 items']].map(([t, s]) => `<button class="con-row" data-act="conceptdone" data-c="${t}"><span style="color:var(--accent)">${ic('concept')}</span><span style="flex:1"><div class="t">${t}</div><div class="s">${s}</div></span></button>`).join('')}
+  </div>`);
+}
+
+/* ───── Global click handling ───── */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const b = t.closest('button, a, mark, [data-toggle], .chip');
+  if (!b) return;
+
+  if (b.dataset.themeSet) { setTheme(b.dataset.themeSet); if (current === 'reader') layoutRail(); return; }
+  if (b.hasAttribute('data-close')) { closeSheet(); return; }
+  if (b.dataset.go) { go(b.dataset.go); return; }
+  if (b.hasAttribute('data-back')) { go(prev === 'reader' ? 'home' : prev); return; }
+  if (b.dataset.open) {
+    if (b.dataset.open === 'supervenience') { go('reader'); }
+    else toast('Only “Supervenience” has text in this mockup');
+    return;
+  }
+  if (b.dataset.toast) { toast(b.dataset.toast); return; }
+  if (b.dataset.fold) { const nd = nodeAt(b.dataset.fold); nd.open = !nd.open; renderTree(); return; }
+  if (b.dataset.nb) { nbTab = b.dataset.nb; renderNotebook(); return; }
+  if (b.dataset.fn) { openFootnote(b.dataset.fn); return; }
+  if (b.dataset.x !== undefined) { if (b.dataset.x) openEntryPreview(b.dataset.x); else closeSheet(); return; }
+  if (b.dataset.jump) { closeSheet(); jumpTo(+b.dataset.jump); return; }
+  if (b.dataset.rs) { RS[b.dataset.rs] = b.dataset.v; applyReader(); $$(`[data-rs="${b.dataset.rs}"]`).forEach(x => x.classList.toggle('on', x === b)); return; }
+  if (b.dataset.step) { RS.size = Math.min(26, Math.max(14, RS.size + +b.dataset.step)); $('#szr').value = RS.size; $('#szv').textContent = RS.size; applyReader(); return; }
+  if (b.hasAttribute('data-pick')) { b.classList.toggle('on'); return; }
+  if (b.hasAttribute('data-toggle')) { b.classList.toggle('on'); return; }
+  if (b.dataset.recolor) {
+    const id = b.dataset.id; HLDATA[id].c = b.dataset.recolor;
+    $$(`mark[data-hid="${id}"]`).forEach(m => { m.classList.remove('yellow','green','blue','pink'); m.classList.add(b.dataset.recolor); });
+    openHighlight(id, $(`mark[data-hid="${id}"]`)); layoutRail(); return;
+  }
+  if (b.tagName === 'MARK' && b.dataset.hid) {
+    if (!getSelection().isCollapsed) return;
+    openHighlight(b.dataset.hid, b); return;
+  }
+  if (b.dataset.hl && savedRange) { wrapRange(savedRange, b.dataset.hl); toast('Highlighted'); return; }
+  if (b.dataset.sel && savedRange) {
+    const term = selText();
+    if (b.dataset.sel === 'lookup') openLookup(term.length > 60 ? term.slice(0, 60) + '…' : term, contextOf(savedRange));
+    if (b.dataset.sel === 'note') openNote(savedRange);
+    if (b.dataset.sel === 'concept') openConceptPicker(term.length > 40 ? term.slice(0, 40) + '…' : term);
+    if (b.dataset.sel === 'copy') { getSelection().removeAllRanges(); hideSel(); toast('Copied'); }
+    return;
+  }
+  if (b.dataset.demo) {
+    if (current !== 'reader') go('reader');
+    const d = b.dataset.demo;
+    setTimeout(() => {
+      if (d === 'aa') openAa();
+      if (d === 'toc') openToc();
+      if (d === 'fn') openFootnote(2);
+      if (d === 'save') openSave();
+      if (d === 'lookup') {
+        const p = $('#reader div[data-sec="Preamble"] p');
+        const tn = p.firstChild; const i = tn.textContent.indexOf('Supervenience');
+        const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 13);
+        savedRange = r; openLookup('supervenience', contextOf(r));
+      }
+    }, current === 'reader' ? 0 : 60);
+    $('#panel').classList.remove('open');
+    return;
+  }
+  const act = b.dataset.act;
+  if (!act) return;
+  if (act === 'hint') { $('#hint').remove(); layoutRail(); }
+  if (act === 'more') openSheet(head('Supervenience', 'M. Hale and R. Okafor') + `<div class="sh-body">${[['speaker', 'Listen'], ['note', 'Note on this entry'], ['cite', 'Copy citation'], ['library', 'Keep offline'], ['revised', 'Check for revision']].map(([i, l]) => `<button class="con-row" data-toast="${l}"><span style="color:var(--ink-2)">${ic(i)}</span><span style="flex:1;font-size:15.5px">${l}</span></button>`).join('')}</div>`);
+  if (act === 'newfolder') toast('New folder');
+  if (act === 'dosave') { const n = $$('.pick.on').length; closeSheet(); toast(`Saved to ${n} folder${n === 1 ? '' : 's'}`); }
+  if (act === 'savenote') { const v = $('#noteTa').value.trim(); if (savedRange) wrapRange(savedRange, 'yellow', v || ' '); closeSheet(); toast('Note saved'); }
+  if (act === 'saveconcept') openConceptPicker(b.dataset.term);
+  if (act === 'conceptdone') { closeSheet(); getSelection().removeAllRanges(); toast(`Added to ${b.dataset.c}`); }
+  if (act === 'delhl') {
+    $$(`mark[data-hid="${b.dataset.id}"]`).forEach(m => { m.replaceWith(...m.childNodes); });
+    $('#reader').normalize(); closeSheet(); layoutRail(); toast('Highlight removed');
+  }
+});
+$('#mobileMenu').addEventListener('click', () => $('#panel').classList.toggle('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+const embedded = window.self !== window.top;
+document.body.classList.toggle('embedded', embedded);
+function fitViewport() {
+  if (embedded) return;
+  $('.stage').style.minHeight = innerHeight + 'px';
+  document.documentElement.style.setProperty('--app-h', innerHeight + 'px');
+}
+fitViewport(); addEventListener('resize', fitViewport);
+// Deep links, e.g. #theme=dark&screen=library&demo=lookup&scroll=900
+const hp = new URLSearchParams(location.hash.slice(1));
+if (hp.get('theme')) setTheme(hp.get('theme'));
+go(hp.get('screen') || 'reader');
+if (hp.get('scroll')) setTimeout(() => { rscroll.scrollTop = +hp.get('scroll'); updateProgress(); }, 200);
+if (hp.get('demo')) setTimeout(() => { const d = document.createElement('button'); d.dataset.demo = hp.get('demo'); document.body.appendChild(d); d.click(); d.remove(); }, 400);
+if (hp.get('stream')) setTimeout(() => { $$('#lkTabs button')[2].click(); $('#exGo').click(); }, 700);
+</script>
+</body>
+</html>
